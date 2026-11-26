@@ -1,13 +1,14 @@
 ﻿using LiteDB;
 using System;
 using System.IO;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Authi.App.Logic.Services
 {
     public abstract class LocalStorageBase : ServiceBase
     {
-        private static readonly object _transactionLock = new();
+        private static readonly Lock _transactionLock = new();
 
         protected static LiteDatabase Db => _db.Value;
         private static readonly Lazy<LiteDatabase> _db = new(() => new LiteDatabase(
