@@ -13,6 +13,7 @@
 		<ApplicationId>me.cherepets.authi.app</ApplicationId>
 		<ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
 		<ApplicationVersion>19</ApplicationVersion>
+		<PackageVersion>$(ApplicationDisplayVersion)</PackageVersion>
 		<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
 		<WindowsPackageType>MSIX</WindowsPackageType>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>

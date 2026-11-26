@@ -1,4 +1,4 @@
-﻿import { dotnet } from '../wasm/dotnet.js?runtime=net10'
+﻿import { dotnet } from '../wasm/wwwroot/_framework/dotnet.js?runtime=net10'
 
 export class Wasm {
     static #assemblyExportsPromise = null;
