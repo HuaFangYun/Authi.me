@@ -1,9 +1,10 @@
 ﻿using AotServiceProvider;
-using Authi.App.Logic;
 using Authi.App.Logic.Services;
+using Authi.App.Logic.ViewModels;
 using Authi.App.WinUI;
 using Authi.App.WinUI.Extensions;
 using Authi.App.WinUI.UI;
+using Authi.Common.Client;
 using Authi.Common.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
@@ -16,7 +17,7 @@ using LaunchActivatedEventArgs = Microsoft.UI.Xaml.LaunchActivatedEventArgs;
 
 [assembly: GenerateServiceConfig(
     typeof(Clock),             // Authi.Common
-    typeof(Config),            // Authi.App.Logic
+    typeof(ViewModelBase),     // Authi.App.Logic
     typeof(App)                // Authi.App
 )]
 

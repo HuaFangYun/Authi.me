@@ -1,4 +1,4 @@
-using Authi.App.Logic;
+using Authi.Common.Client;
 using Microsoft.Maui.Graphics;
 using SkiaSharp;
 using SkiaSharp.Views.Maui;

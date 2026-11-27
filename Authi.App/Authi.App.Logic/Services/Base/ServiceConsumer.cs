@@ -24,6 +24,5 @@ namespace Authi.App.Logic.Services
         public ILocalRemovalStorage RemovalStorage => ServiceProvider.Get<ILocalRemovalStorage>();
         public ISecureStorage SecureStorage => ServiceProvider.Get<ISecureStorage>();
         public ISettings Settings => ServiceProvider.Get<ISettings>();
-        public ITotpGenerator TotpGenerator => ServiceProvider.Get<ITotpGenerator>();
     }
 }

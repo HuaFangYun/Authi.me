@@ -1,5 +1,5 @@
-using Authi.App.Logic;
 using Authi.App.WinUI.Extensions;
+using Authi.Common.Client;
 using System;
 using System.Threading;
 

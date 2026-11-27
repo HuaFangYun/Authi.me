@@ -1,13 +1,8 @@
-﻿import { Loader } from '/helpers/loader.js';
+﻿import { Wasm } from '/helpers/wasm.js';
 
 const updateMs = 30000;
 
 export const TotpGenerator = {
-    async initAsync() {
-        await Loader.loadScriptAsync('lib/otplib.buffer.js');
-        return await Loader.loadScriptAsync('lib/otplib.index.js', () => window.otplib.authenticator);
-    },
-
     getRemainingMs() {
         return updateMs - (Date.now() % updateMs);
     },
@@ -17,9 +12,9 @@ export const TotpGenerator = {
     },
 
     async calculateTotpAsync(secret) {
-        const authenticator = await this.initAsync();
         try {
-            return authenticator.generate(secret);
+            const wasm = await Wasm.initAsync();
+            return wasm.totpGenerator.calculate(secret);
         } catch (error) {
             console.warn('Can\'t calculate totp: ' + error);
             return null;

@@ -22,10 +22,10 @@ namespace Authi.App.Test
         private const string Title2 = "Title 2";
         private const string Secret1 = "AEAQCAIBAEAQCAIB";
         private const string Secret2 = "AIBAEAQCAIBAEAQC";
-        private const string Totp1 = "123456";
-        private const string Totp2 = "987654";
-        private const string DisplayTotp1 = "123 456";
-        private const string DisplayTotp2 = "987 654";
+        private const string Totp1 = "858507";
+        private const string Totp2 = "474981";
+        private const string DisplayTotp1 = "858 507";
+        private const string DisplayTotp2 = "474 981";
         private const long Timestamp1 = 1;
         private const long Timestamp2 = 2;
 
@@ -160,11 +160,6 @@ namespace Authi.App.Test
                 {
                     UniversalTime = DateTimeOffset.UnixEpoch.AddMilliseconds(Timestamp1)
                 })
-                .Override<ITotpGenerator>(new MockTotpGenerator(new Dictionary<string, string>
-                {
-                    { Secret1, Totp1 },
-                    { Secret2, Totp2 }
-                }))
                 .Override<ILocalCredentialStorage>(new MockCredentialStorage(null));
         }
     }

@@ -1,4 +1,5 @@
 ﻿using Authi.App.Logic.Data;
+using Authi.Common.Client;
 using Authi.Common.Extensions;
 using System;
 
@@ -112,7 +113,7 @@ namespace Authi.App.Logic.ViewModels
             {
                 return null;
             }
-            Services.TotpGenerator.TryCalculateTotp(Secret, out var totp);
+            TotpGenerator.TryCalculateTotp(Secret, Services.Clock, out var totp);
             return totp;
         }
     }

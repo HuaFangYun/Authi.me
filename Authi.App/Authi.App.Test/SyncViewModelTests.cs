@@ -5,6 +5,7 @@ using Authi.App.Test.Mocks;
 using Authi.Common.Client.Exceptions;
 using Authi.Common.Extensions;
 using Authi.Common.Services;
+using Authi.Common.Test.Mocks;
 using LiteDB;
 using System;
 using System.Collections.Generic;
@@ -27,10 +28,10 @@ namespace Authi.App.Test
         private const string Title2 = "Title 2";
         private const string Secret1 = "AEAQCAIBAEAQCAIB";
         private const string Secret2 = "AIBAEAQCAIBAEAQC";
-        private const string Totp1 = "123456";
-        private const string Totp2 = "987654";
-        private const string DisplayTotp1 = "123 456";
-        private const string DisplayTotp2 = "987 654";
+        private const string Totp1 = "858507";
+        private const string Totp2 = "474981";
+        private const string DisplayTotp1 = "858 507";
+        private const string DisplayTotp2 = "474 981";
         private const long Timestamp1 = 1;
         private const long Timestamp2 = 2;
 
@@ -626,11 +627,10 @@ namespace Authi.App.Test
                     await settings.SyncPublicKey.SetAsync(isOnline ? emptyKey : null);
                     await settings.DataKey.SetAsync(isOnline ? emptyKey : null);
                 }))
-                .Override<ITotpGenerator>(new MockTotpGenerator(new Dictionary<string, string>
+                .Override<IClock>(new MockClock
                 {
-                    { Secret1, Totp1 },
-                    { Secret2, Totp2 }
-                }))
+                    UniversalTime = DateTimeOffset.UnixEpoch
+                })
                 .Override<ILocalCredentialStorage>(new MockCredentialStorage(localCredentials))
                 .Override<ICloudCredentialStorage>(new MockCredentialStorage(cloudCredentials, cloudThrowsOn))
                 .Override<ILocalRemovalStorage>(new MockRemovalStorage(cloudIdsForRemoval.Select(ToRemoval)));

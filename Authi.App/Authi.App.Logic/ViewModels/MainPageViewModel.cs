@@ -89,7 +89,7 @@ namespace Authi.App.Logic.ViewModels
         {
             while (!_isDisposed)
             {
-                var validFor = Services.TotpGenerator.GetRemainingMs();
+                var validFor = TotpGenerator.GetRemainingMs(Services.Clock);
 
                 TotpRefreshed?.Invoke(validFor);
 

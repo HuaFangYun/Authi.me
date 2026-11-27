@@ -1,14 +1,14 @@
 ﻿using AotServiceProvider;
 using AotServiceProvider.Abstractions;
-using Authi.App.Logic;
 using Authi.App.Logic.Services;
+using Authi.App.Logic.ViewModels;
 using Authi.App.Test;
 using Authi.Common.Services;
 using Authi.Common.Test;
 
 [assembly: GenerateServiceConfig(
     typeof(Clock),             // Authi.Common
-    typeof(Config),            // Authi.App.Logic
+    typeof(ViewModelBase),     // Authi.App.Logic
     typeof(AppTestsBase)       // Authi.App.Test
 )]
 

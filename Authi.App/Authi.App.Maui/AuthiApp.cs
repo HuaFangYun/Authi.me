@@ -1,11 +1,12 @@
 ﻿using AotServiceProvider;
-using Authi.App.Logic;
 using Authi.App.Logic.Services;
+using Authi.App.Logic.ViewModels;
 using Authi.App.Maui;
 using Authi.App.Maui.Converters;
 using Authi.App.Maui.Extensions;
 using Authi.App.Maui.Styles;
 using Authi.App.Maui.UI;
+using Authi.Common.Client;
 using Authi.Common.Services;
 using MaterialColorUtilities.Maui;
 using Microsoft.Maui;
@@ -15,7 +16,7 @@ using System.Threading.Tasks;
 
 [assembly: GenerateServiceConfig(
     typeof(Clock),             // Authi.Common
-    typeof(Config),            // Authi.App.Logic
+    typeof(ViewModelBase),     // Authi.App.Logic
     typeof(AuthiApp)           // Authi.App
 )]
 
