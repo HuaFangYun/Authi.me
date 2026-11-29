@@ -11,10 +11,10 @@ export const TotpGenerator = {
         return updateMs;
     },
 
-    async calculateTotpAsync(secret) {
+    async calculateTotpAsync(secret, algorithm, digits, period) {
         try {
             const wasm = await Wasm.initAsync();
-            return wasm.totpGenerator.calculate(secret);
+            return wasm.totpGenerator.calculate(secret, algorithm, digits, period);
         } catch (error) {
             console.warn('Can\'t calculate totp: ' + error);
             return null;

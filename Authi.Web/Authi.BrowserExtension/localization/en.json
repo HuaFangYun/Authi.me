@@ -8,6 +8,10 @@
   "Credential.SecretPlaceholder": "0000000000000000",
   "Credential.Subtitle": "Username",
   "Credential.SubtitlePlaceholder": "(optional)",
+  "Credential.Advanced": "Advanced",
+  "Credential.Algorithm": "Algorithm",
+  "Credential.Digits": "Digits",
+  "Credential.Period": "Period",
 
   "Generic.AppName": "Authi.me",
   "Generic.Cancel": "Cancel",

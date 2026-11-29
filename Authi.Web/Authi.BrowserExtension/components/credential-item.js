@@ -10,26 +10,32 @@ export class CredentialItem extends HTMLElement {
     #title;
     #subtitle;
     #secret;
+    #algorithm;
+    #digits;
+    #period;
     #onClick;
 
     #totp;
 
-    static async createAsync(title, subtitle, secret, onClick) {
-        const instance = new CredentialItem(title, subtitle, secret, onClick, true);
+    static async createAsync(record, onClick) {
+        const instance = new CredentialItem(record, onClick, true);
         await instance.loadTemplateAsync();
         return instance;
     }
 
-    constructor(title, subtitle, secret, onClick, usedCreateAsync) {
+    constructor(record, onClick, usedCreateAsync) {
         if (!usedCreateAsync) {
             throw new Error('CredentialItem is supposed to be created using createAsync() function');
         }
 
         super();
 
-        this.#title = title;
-        this.#subtitle = subtitle;
-        this.#secret = secret;
+        this.#title = record.title;
+        this.#subtitle = record.subtitle;
+        this.#secret = record.secret;
+        this.#algorithm = record.algorithm;
+        this.#digits = record.digits;
+        this.#period = record.period;
         this.#onClick = onClick;
     }
 
@@ -59,7 +65,7 @@ export class CredentialItem extends HTMLElement {
 
     async refreshTotpAsync() {
         const totpSpan = this.querySelector('#credentialItemTotp');
-        this.#totp = await TotpGenerator.calculateTotpAsync(this.#secret);
+        this.#totp = await TotpGenerator.calculateTotpAsync(this.#secret, this.#algorithm, this.#digits, this.#period);
 
         if (!this.#totp) {
             totpSpan.innerText = '!';
@@ -71,7 +77,12 @@ export class CredentialItem extends HTMLElement {
 
         totpSpan.innerText = isHideCodesEnabled
             ? ''
-            : this.#totp.slice(0, 3) + ' ' + this.#totp.slice(3);
+            : this.formatTotp(this.#totp);
+    }
+
+    formatTotp(totp) {
+        const mid = Math.floor(totp.length / 2);
+        return totp.slice(0, mid) + ' ' + totp.slice(mid);
     }
 
     onPointerDown(event) {

@@ -25,6 +25,9 @@ public partial class backup
                 Title = uri.Issuer,
                 Subtitle = uri.Account,
                 Secret = uri.Secret,
+                Algorithm = uri.Algorithm,
+                Digits = uri.Digits,
+                Period = uri.Period,
                 CloudId = Guid.Empty,
                 Timestamp = 0
             });

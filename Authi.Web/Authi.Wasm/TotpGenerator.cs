@@ -11,9 +11,9 @@ public partial class totpGenerator
     private static readonly Clock clock = new();
 
     [JSExport]
-    public static string? calculate(string secret)
+    public static string? calculate(string secret, string? algorithm, int? digits, int? period)
     {
-        TotpGenerator.TryCalculateTotp(secret, clock, out var totp);
+        TotpGenerator.TryCalculateTotp(secret, algorithm, digits, period, clock, out var totp);
         return totp;
     }
 }
