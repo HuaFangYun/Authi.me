@@ -13,7 +13,7 @@
         <Button
             x:Name="BackButton"
             Grid.Column="0"
-            Margin="16,16,0,16"
+            Margin="12,16,0,16"
             Padding="10"
             Click="OnCloseClick"
             Style="{ThemeResource TransparentIconButtonStyle}">

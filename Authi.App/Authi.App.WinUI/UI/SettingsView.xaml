@@ -20,7 +20,7 @@
             Grid.Row="1"
             IsEnabled="{x:Bind ViewModel.IsLoading, Converter={StaticResource Inverse}, Mode=OneWay}"
             VerticalScrollBarVisibility="Visible">
-            <StackPanel Padding="26,8,26,26" Spacing="24">
+            <StackPanel Padding="24,8,24,24" Spacing="24">
                 <!--  Backup  -->
                 <StackPanel Spacing="8">
                     <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="{x:Bind l10n:Settings.Backup}" />
