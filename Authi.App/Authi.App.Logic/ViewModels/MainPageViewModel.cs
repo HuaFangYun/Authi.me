@@ -173,6 +173,9 @@ namespace Authi.App.Logic.ViewModels
                     Title = otpauth.Issuer,
                     Secret = otpauth.Secret,
                     Subtitle = otpauth.Account ?? string.Empty,
+                    Algorithm = otpauth.Algorithm ?? TotpGenerator.DefaultAlgorithm,
+                    Digits = otpauth.Digits ?? TotpGenerator.DefaultDigits,
+                    Period = otpauth.Period ?? TotpGenerator.DefaultPeriod,
                 });
             }
         }

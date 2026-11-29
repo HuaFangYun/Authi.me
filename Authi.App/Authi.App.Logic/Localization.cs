@@ -6,7 +6,11 @@ namespace Authi.App.Logic.Localization
     {
         public const string AddNewButton = "Add new";
         public const string AddPageTitle = "Add new code";
+        public const string Advanced = "Advanced";
+        public const string Algorithm = "Algorithm";
+        public const string Digits = "Digits";
         public const string EditPageTitle = "Edit code";
+        public const string Period = "Period";
         public const string Secret = "Secret";
         public const string SecretPlaceholder = "0000000000000000";
         public const string Subtitle = "Username";

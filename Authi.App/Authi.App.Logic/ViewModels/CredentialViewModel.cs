@@ -25,6 +25,24 @@ namespace Authi.App.Logic.ViewModels
             set => Set(value);
         }
 
+        public string? Algorithm
+        {
+            get => Get<string>();
+            set => Set(value);
+        }
+
+        public int? Digits
+        {
+            get => Get<int?>();
+            set => Set(value);
+        }
+
+        public int? Period
+        {
+            get => Get<int?>();
+            set => Set(value);
+        }
+
         public string? Totp
         {
             get => Get<string>();
@@ -47,7 +65,8 @@ namespace Authi.App.Logic.ViewModels
             }
             else
             {
-                DisplayTotp = string.Concat(Totp.AsSpan(0, 3), " ", Totp.AsSpan(3));
+                var mid = Totp.Length / 2;
+                DisplayTotp = string.Concat(Totp.AsSpan(0, mid), " ", Totp.AsSpan(mid));
             }
         }
 
@@ -113,7 +132,7 @@ namespace Authi.App.Logic.ViewModels
             {
                 return null;
             }
-            TotpGenerator.TryCalculateTotp(Secret, Services.Clock, out var totp);
+            TotpGenerator.TryCalculateTotp(Secret, Algorithm, Digits, Period, Services.Clock, out var totp);
             return totp;
         }
     }

@@ -9,5 +9,8 @@ namespace Authi.Common.Client
         public required string Secret { get; init; }
         public required long Timestamp { get; init; }
         public string? Subtitle { get; init; }
+        public string? Algorithm { get; init; }
+        public int? Digits { get; init; }
+        public int? Period { get; init; }
     }
 }

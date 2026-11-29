@@ -24,6 +24,11 @@ namespace Authi.App.Logic.ViewModels
         {
             Debug.Assert(property != null);
 
+            if (_valueStore.TryGetValue(property, out var old) && Equals(old, value))
+            {
+                return value;
+            }
+
             _valueStore[property] = value!;
             OnPropertyChanged(property);
             return value;

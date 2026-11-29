@@ -221,7 +221,7 @@ namespace Authi.App.Logic.ViewModels
 
         private void OnExportInitiated(object? sender, EventArgs e)
         {
-            var backup = string.Join("\r\n", _credentials.Select(x => new OtpauthUri(x.Title, x.Secret, x.Subtitle)));
+            var backup = string.Join("\r\n", _credentials.Select(x => new OtpauthUri(x.Title, x.Secret, x.Subtitle, x.Algorithm, x.Digits, x.Period)));
             Services.Messenger.BackupExportComplete.Publish(this, backup);
         }
 
@@ -239,7 +239,10 @@ namespace Authi.App.Logic.ViewModels
                         {
                             Title = otpauth.Issuer,
                             Subtitle = otpauth.Account,
-                            Secret = otpauth.Secret
+                            Secret = otpauth.Secret,
+                            Algorithm = otpauth.Algorithm,
+                            Digits = otpauth.Digits,
+                            Period = otpauth.Period
                         };
                         await Services.LocalCredentialStorage.InsertAsync(dto);
                         _credentials.Add(new CredentialViewModel(dto));

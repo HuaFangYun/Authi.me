@@ -1,6 +1,7 @@
 ﻿using Authi.App.Logic.Data;
 using Authi.Common.Client;
 using Authi.Common.Extensions;
+using System.Collections.Generic;
 using System.ComponentModel;
 
 namespace Authi.App.Logic.ViewModels
@@ -11,7 +12,14 @@ namespace Authi.App.Logic.ViewModels
         string Title { get; set; }
         string Subtitle { get; set; }
         string Secret { get; set; }
+
+        string Algorithm { get; set; }
+        int Digits { get; set; }
+        int Period { get; set; }
+        int MinDigits { get; }
+        int MaxDigits { get; }
         bool CanSave { get; }
+        IReadOnlyCollection<string> SupportedAlgorithms { get; }
         bool QrScanned(string code);
         void Save();
         void Close();
@@ -51,7 +59,34 @@ namespace Authi.App.Logic.ViewModels
             }
         }
 
+        public string Algorithm
+        {
+            get => Get<string>() ?? TotpGenerator.DefaultAlgorithm;
+            set => Set(value);
+        }
+
+        public int Digits
+        {
+            get => Get<int?>() ?? TotpGenerator.DefaultDigits;
+            set => Set(value);
+        }
+
+        public int Period
+        {
+            get => Get<int?>() ?? TotpGenerator.DefaultPeriod;
+            set => Set(value);
+        }
+        public int MinDigits => TotpGenerator.MinDigits;
+        public int MaxDigits => TotpGenerator.MaxDigits;
+
         public bool CanSave => !string.IsNullOrEmpty(Title) && !string.IsNullOrEmpty(Secret);
+
+        public IReadOnlyCollection<string> SupportedAlgorithms { get; } =
+        [
+            Algorithms.Sha1,
+            Algorithms.Sha256,
+            Algorithms.Sha512
+        ];
 
         internal Credential Model { get; private set; }
 
@@ -70,6 +105,9 @@ namespace Authi.App.Logic.ViewModels
                 Title = otpauth.Issuer;
                 Secret = otpauth.Secret;
                 Subtitle = otpauth.Account ?? string.Empty;
+                Algorithm = otpauth.Algorithm ?? TotpGenerator.DefaultAlgorithm;
+                Digits = otpauth.Digits ?? TotpGenerator.DefaultDigits;
+                Period = otpauth.Period ?? TotpGenerator.DefaultPeriod;
                 return true;
             }
             return false;
@@ -80,10 +118,18 @@ namespace Authi.App.Logic.ViewModels
             Services.Messenger.NavigationPop.Publish(this);
         }
 
-        internal void UpdateModel(Credential dto)
+        private void UpdateModel(Credential dto)
         {
             Model = dto;
             Model.MapPropertiesTo(this);
+        }
+
+        protected void ApplyChanges()
+        {
+            this.MapPropertiesTo(Model);
+            Model.Algorithm = Algorithm == TotpGenerator.DefaultAlgorithm ? null : Algorithm;
+            Model.Digits = Digits == TotpGenerator.DefaultDigits ? null : Digits;
+            Model.Period = Period == TotpGenerator.DefaultPeriod ? null : Period;
         }
     }
 }

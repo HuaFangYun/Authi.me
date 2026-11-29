@@ -1,5 +1,4 @@
 ﻿using Authi.App.Logic.Data;
-using Authi.Common.Extensions;
 using System.Collections.ObjectModel;
 using L10n = Authi.App.Logic.Localization;
 
@@ -20,7 +19,7 @@ namespace Authi.App.Logic.ViewModels
         public async override void Save()
         {
             Secret = Secret.Replace(" ", string.Empty);
-            this.MapPropertiesTo(Model);
+            ApplyChanges();
             Model.Timestamp = Services.Clock.Timestamp;
 
             await Services.LocalCredentialStorage.InsertAsync(Model);

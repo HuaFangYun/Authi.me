@@ -28,12 +28,21 @@ namespace Authi.Common.Extensions
             {
                 if (destinationProperties.FirstOrDefault(x => x.Name == sourceProperty.Name) is PropertyInfo destinationProperty)
                 {
-                    destinationProperty.SetValue(destination, sourceProperty.GetValue(source, null), null);
+                    var value = sourceProperty.GetValue(source, null);
+                    if (value == null && IsNonNullableValueType(destinationProperty.PropertyType))
+                    {
+                        continue;
+                    }
+
+                    destinationProperty.SetValue(destination, value, null);
                 }
             }
 
             return destination;
         }
+
+        private static bool IsNonNullableValueType(Type type)
+            => type.IsValueType && Nullable.GetUnderlyingType(type) == null;
 
         public static T Customize<T>(this T obj, Action<T> customization)
         {

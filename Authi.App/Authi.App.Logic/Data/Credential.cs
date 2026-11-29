@@ -13,12 +13,19 @@ namespace Authi.App.Logic.Data
         public string? Secret { get; set; }
         public long? Timestamp { get; set; }
 
+        public string? Algorithm { get; set; }
+        public int? Digits { get; set; }
+        public int? Period { get; set; }
+
         public bool DataEquals(Credential credential)
         {
             if (Title != credential.Title) return false;
             if (Subtitle != credential.Subtitle) return false;
             if (Secret != credential.Secret) return false;
             if (Timestamp != credential.Timestamp) return false;
+            if (Algorithm != credential.Algorithm) return false;
+            if (Digits != credential.Digits) return false;
+            if (Period != credential.Period) return false;
             return true;
         }
 
