@@ -267,19 +267,29 @@ namespace Authi.App.Logic.ViewModels
 
         public async void PasteSyncCode()
         {
+            byte[]? bytes = null;
             var text = await Services.Clipboard.GetTextAsync();
             if (!string.IsNullOrEmpty(text))
             {
-                byte[] bytes;
                 try
                 {
                     bytes = text.ToBase64Bytes();
                 }
-                catch
+                catch (Exception exception)
                 {
-                    return;
+                    Services.Logger.Write(exception);
                 }
+            }
+            if (bytes != null)
+            {
                 await ConsumeAsync(bytes);
+            }
+            else
+            {
+                await Services.DialogManager.ShowDialogAsync(
+                    title: L10n.Generic.Error,
+                    message: L10n.Settings.CloudSyncFailure,
+                    cancelButtonText: L10n.Generic.Close);
             }
         }
 
