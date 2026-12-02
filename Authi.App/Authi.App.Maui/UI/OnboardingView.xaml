@@ -62,6 +62,7 @@
             Grid.Row="4"
             Clicked="OnContinueClicked"
             HorizontalOptions="Center"
+            Style="{StaticResource PrimaryButtonStyle}"
             Text="{x:Static l10n:Generic.Continue}" />
     </Grid>
 </Grid>
