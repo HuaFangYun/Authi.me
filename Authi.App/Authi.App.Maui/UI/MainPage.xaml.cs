@@ -10,7 +10,7 @@ namespace Authi.App.Maui.UI
 {
     public partial class MainPage : IAdaptiveView, IDialogManagerView
     {
-        private const double SizeTrigger = 640;
+        private const double SizeTrigger = 720;
 
         public MainPageViewModel ViewModel { get; }
 
