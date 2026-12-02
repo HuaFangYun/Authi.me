@@ -61,7 +61,7 @@ namespace Authi.App.WinUI.UI
             await DialogPresenter.ShowDialogAsync(title, message, primaryButtonText, cancelButtonText, onPrimary, onCancel);
         }
 
-        private async void OnBackButtonPressed()
+        internal void OnBackButtonPressed()
         {
             if (!App.Current.IsForeground)
             {
@@ -222,13 +222,11 @@ namespace Authi.App.WinUI.UI
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
         {
-            ShortcutsEnable();
             await ViewModel.InitializeAsync();
         }
 
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
-            ShortcutsDisable();
             ViewModel.Dispose();
         }
     }

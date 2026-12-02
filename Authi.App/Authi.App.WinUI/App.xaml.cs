@@ -71,10 +71,11 @@ namespace Authi.App.WinUI
         {
             if (!await TryUnlockAsync())
             {
-                Exit();
+                ExitApp();
                 return;
             }
             ShowMainWindow();
+            ShortcutsEnable();
             _launchTcs.SetResult();
         }
 
@@ -99,6 +100,7 @@ namespace Authi.App.WinUI
             }.WithIcon("ms-appx:///Assets/AppIcon.ico");
             _mainWindow = window;
             window.Activated += OnWindowActivated;
+            window.Closed += OnWindowClosed;
             window.Activate();
             if (previous != null)
             {
@@ -122,10 +124,11 @@ namespace Authi.App.WinUI
             {
                 var lockedWindow = _mainWindow!;
                 lockedWindow.Activated -= OnWindowActivated;
+                lockedWindow.Closed -= OnWindowClosed;
                 lockedWindow.Hide();
                 if (!await TryUnlockAsync())
                 {
-                    Exit();
+                    ExitApp();
                     return;
                 }
                 ShowMainWindow(lockedWindow);
@@ -133,6 +136,20 @@ namespace Authi.App.WinUI
             }
 
             AotServiceProvider.Services.Current.Get<IMessenger>().SyncNow.Publish(this);
+        }
+
+        private void OnWindowClosed(object sender, WindowEventArgs args)
+        {
+            if (sender == _mainWindow)
+            {
+                ShortcutsDisable();
+            }
+        }
+
+        private void ExitApp()
+        {
+            ShortcutsDisable();
+            Exit();
         }
     }
 }

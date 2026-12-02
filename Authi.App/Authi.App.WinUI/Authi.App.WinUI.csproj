@@ -91,6 +91,11 @@
 		<ProjectReference Include="..\Authi.App.Logic\Authi.App.Logic.csproj" />
 	</ItemGroup>
 	<ItemGroup>
+		<Compile Update="App.Shortcuts.cs">
+			<DependentUpon>App.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+	<ItemGroup>
 		<Content Update="Assets\LargeTile.scale-100.png">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</Content>
