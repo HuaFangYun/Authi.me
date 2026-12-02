@@ -10,6 +10,7 @@
     <x:String x:Key="DeleteIcon"></x:String>
     <x:String x:Key="EditIcon"></x:String>
     <x:String x:Key="ErrorIcon"></x:String>
+    <x:String x:Key="ExpandMoreIcon"></x:String>
     <x:String x:Key="FlashIcon"></x:String>
     <x:String x:Key="Options"></x:String>
     <x:String x:Key="ProgressIcon"></x:String>

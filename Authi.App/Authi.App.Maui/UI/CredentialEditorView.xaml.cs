@@ -1,9 +1,11 @@
 using Authi.App.Logic.ViewModels;
 using Authi.App.Maui.Controls;
+using Authi.App.Maui.Extensions;
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using L10n = Authi.App.Logic.Localization;
 
 namespace Authi.App.Maui.UI;
@@ -12,35 +14,37 @@ public partial class CredentialEditorView : IAdaptiveView
 {
     private ICredentialEditorViewModel? ViewModel => BindingContext as ICredentialEditorViewModel;
 
-    private readonly IReadOnlyCollection<Label> _entryLabels;
-    private readonly IDictionary<object, Label> _labelForEntry;
+    private readonly IReadOnlyDictionary<object, Label> _labeledEntries;
 
     public CredentialEditorView()
     {
         InitializeComponent();
+        ButtonsGrid.UseSystemInsetsAsPadding(new(SafeAreaRegions.None, SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.Container));
+        EditorContent.SizeChanged += OnEditorContentSizeChanged;
 
         var bottom = QrScanButton.HeightRequest + QrScanButton.Margin.VerticalThickness;
         CredentialsEditorView.Padding = new Thickness(0, 0, 0, bottom);
-        _entryLabels =
-        [
-            TitleLabel,
-            SecretLabel,
-            SubtitleLabel
-        ];
-        _labelForEntry = new Dictionary<object, Label>()
+
+        _labeledEntries = new Dictionary<object, Label>()
         {
             { TitleEntry, TitleLabel  },
             { SecretEntry, SecretLabel },
-            { SubtitleEntry, SubtitleLabel }
+            { SubtitleEntry, SubtitleLabel },
+            { PeriodEntry, PeriodLabel }
         };
+    }
+
+    private void OnEditorContentSizeChanged(object? sender, EventArgs e)
+    {
+        const double MinContentHeight = 96;
+        var buttonsHeight = QrScanButton.HeightRequest + QrScanButton.Margin.VerticalThickness;
+        ButtonsGrid.IsVisible = EditorContent.Height >= buttonsHeight + MinContentHeight;
     }
 
     public void SetCompactSize(bool isCompact)
     {
         Header.SetCompactSize(isCompact);
-        SaveButton.IsVisible = !isCompact;
-        CompactSaveButton.IsVisible = isCompact;
-        foreach (var label in _entryLabels)
+        foreach (var label in _labeledEntries.Values)
         {
             label.SetDynamicResource(BackgroundProperty, isCompact
                 ? "SurfaceBrush"
@@ -66,9 +70,33 @@ public partial class CredentialEditorView : IAdaptiveView
         ViewModel?.Save();
     }
 
-    private void OnFocusedEntry(object sender, FocusEventArgs e) => SetLabelFocusedState(_labelForEntry[sender]);
+    private void OnFocusedEntry(object sender, FocusEventArgs e) => SetLabelFocusedState(_labeledEntries[sender]);
 
-    private void OnUnfocusedEntry(object sender, FocusEventArgs e) => SetLabelUnfocusedState(_labelForEntry[sender]);
+    private void OnUnfocusedEntry(object sender, FocusEventArgs e) => SetLabelUnfocusedState(_labeledEntries[sender]);
+
+    private void OnUnfocusedPeriod(object sender, FocusEventArgs e)
+    {
+        OnUnfocusedEntry(sender, e);
+        if (ViewModel == null)
+        {
+            return;
+        }
+        if (int.TryParse(PeriodEntry.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var period) && period >= 1)
+        {
+            return;
+        }
+        if (ViewModel.Period < 1)
+        {
+            ViewModel.Period = 1;
+        }
+        PeriodEntry.Text = ViewModel.Period.ToString(CultureInfo.InvariantCulture);
+    }
+
+    private async void OnAdvancedClicked(object sender, EventArgs e)
+    {
+        AdvancedContent.IsVisible = !AdvancedContent.IsVisible;
+        await AdvancedChevron.RotateToAsync(AdvancedContent.IsVisible ? 180 : 0, AnimationLength.ShortUnsigned, Easing.CubicOut);
+    }
 
     private static void SetLabelFocusedState(Label label)
     {

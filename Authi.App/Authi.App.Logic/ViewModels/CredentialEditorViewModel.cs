@@ -20,6 +20,7 @@ namespace Authi.App.Logic.ViewModels
         int MaxDigits { get; }
         bool CanSave { get; }
         IReadOnlyCollection<string> SupportedAlgorithms { get; }
+        IReadOnlyCollection<int> SupportedDigits { get; }
         bool QrScanned(string code);
         void Save();
         void Close();
@@ -87,6 +88,8 @@ namespace Authi.App.Logic.ViewModels
             Algorithms.Sha256,
             Algorithms.Sha512
         ];
+
+        public IReadOnlyCollection<int> SupportedDigits { get; } = [ 6, 7, 8 ];
 
         internal Credential Model { get; private set; }
 

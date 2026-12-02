@@ -32,6 +32,30 @@
         </Setter>
     </Style>
 
+    <!--  PrimaryButton  -->
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="TextColor" Value="{DynamicResource OnTertiary}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Tertiary}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={DynamicResource Gray300}, Dark={DynamicResource Gray600}}" />
+                            <Setter Property="BackgroundColor" Value="{DynamicResource Gray500}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState x:Name="PointerOver">
+                        <VisualState.Setters>
+                            <Setter Property="BackgroundColor" Value="{DynamicResource OnTertiaryContainer}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
+    </Style>
+
     <!--  Text  -->
     <Style x:Key="TextButtonStyle" TargetType="Button">
         <Setter Property="TextColor" Value="{DynamicResource OnSurface}" />
@@ -63,7 +87,7 @@
         <Setter Property="FontSize" Value="22" />
         <Setter Property="BackgroundColor" Value="{DynamicResource Transparent}" />
         <Setter Property="HeightRequest" Value="64" />
-        <Setter Property="WidthRequest" Value="80" />
+        <Setter Property="WidthRequest" Value="64" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="CornerRadius" Value="16" />
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -86,39 +110,15 @@
     </Style>
 
     <!--  FloatingAction  -->
-    <Style x:Key="FloatingActionButtonStyle" TargetType="Button">
-        <Setter Property="TextColor" Value="{DynamicResource OnTertiary}" />
-        <Setter Property="BackgroundColor" Value="{DynamicResource Tertiary}" />
+    <Style
+        x:Key="FloatingActionButtonStyle"
+        BasedOn="{StaticResource PrimaryButtonStyle}"
+        TargetType="Button">
         <Setter Property="FontFamily" Value="IconFont" />
         <Setter Property="FontSize" Value="32" />
         <Setter Property="WidthRequest" Value="80" />
         <Setter Property="HeightRequest" Value="80" />
         <Setter Property="Padding" Value="0" />
-        <Setter Property="VisualStateManager.VisualStateGroups">
-            <VisualStateGroupList>
-                <VisualStateGroup x:Name="CommonStates">
-                    <VisualState x:Name="Normal" />
-                    <VisualState x:Name="Disabled">
-                        <VisualState.Setters>
-                            <Setter Property="TextColor" Value="{AppThemeBinding Light={DynamicResource Gray300}, Dark={DynamicResource Gray600}}" />
-                            <Setter Property="BackgroundColor" Value="{DynamicResource Gray500}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                    <VisualState x:Name="PointerOver">
-                        <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource OnTertiaryContainer}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateGroupList>
-        </Setter>
-        <Setter Property="Shadow">
-            <Shadow
-                Brush="{DynamicResource Shadow}"
-                Opacity="0.25"
-                Radius="8"
-                Offset="0,2" />
-        </Setter>
     </Style>
 
     <!--  RoundIcon  -->
