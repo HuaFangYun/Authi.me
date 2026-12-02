@@ -1,3 +1,4 @@
+using Authi.App.Maui.Extensions;
 using Authi.App.Maui.UI;
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
@@ -22,6 +23,7 @@ public partial class ContentViewHeader : IAdaptiveView
         BindingContext = this;
 
         InitializeComponent();
+        HeaderGrid.UseSystemInsetsAsPadding(new(SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.Container, SafeAreaRegions.None));
     }
 
     public void SetCompactSize(bool isCompact)

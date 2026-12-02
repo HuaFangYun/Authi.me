@@ -10,7 +10,7 @@
     HideSoftInputOnTapped="True"
     Loaded="OnLoaded"
     Opacity="0"
-    SafeAreaEdges="None"
+    SafeAreaEdges="None, None, None, SoftInput"
     Shell.NavBarIsVisible="False"
     SizeChanged="OnSizeChanged">
     <Grid SafeAreaEdges="None">

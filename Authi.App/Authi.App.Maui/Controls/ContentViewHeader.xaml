@@ -4,8 +4,11 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="using:Authi.App.Maui.Controls"
     x:DataType="local:ContentViewHeader"
-    SafeAreaEdges="None, Container, Container, None">
-    <Grid Padding="0,0,0,12" SafeAreaEdges="None, Container, Container, None">
+    SafeAreaEdges="None">
+    <Grid
+        x:Name="HeaderGrid"
+        Padding="0,0,0,12"
+        SafeAreaEdges="None">
         <Grid.GestureRecognizers>
             <TapGestureRecognizer />
         </Grid.GestureRecognizers>

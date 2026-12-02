@@ -13,6 +13,8 @@ using Microsoft.Maui;
 using Microsoft.Maui.ApplicationModel;
 using Microsoft.Maui.Controls;
 using System.Threading.Tasks;
+using AndroidApplication = Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific.Application;
+using WindowSoftInputModeAdjust = Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific.WindowSoftInputModeAdjust;
 
 [assembly: GenerateServiceConfig(
     typeof(Clock),             // Authi.Common
@@ -65,6 +67,8 @@ namespace Authi.App.Maui
                 .Merge<SwitchStyles>()
                 // Converters
                 .Merge<ConvertersDictionary>();
+
+            AndroidApplication.SetWindowSoftInputModeAdjust(this, WindowSoftInputModeAdjust.Resize);
         }
 
         public T GetResource<T>(string key) => (T)GetResource(key);

@@ -30,6 +30,7 @@ namespace Authi.App.Maui.UI
             MenuBar.ViewModel = ViewModel;
             CredentialsCollection.ViewModel = ViewModel;
             Onboarding.ViewModel = ViewModel.OnboardingViewModel;
+            AddCredentialsContainer.UseSystemInsetsAsPadding(new(SafeAreaRegions.None, SafeAreaRegions.None, SafeAreaRegions.None, SafeAreaRegions.Container));
 
             UpdateLeftColumnVisibility();
             UpdateRightColumnVisibility();
