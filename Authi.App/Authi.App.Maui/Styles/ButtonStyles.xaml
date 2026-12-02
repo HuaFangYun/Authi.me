@@ -36,6 +36,8 @@
     <Style x:Key="PrimaryButtonStyle" TargetType="Button">
         <Setter Property="TextColor" Value="{DynamicResource OnTertiary}" />
         <Setter Property="BackgroundColor" Value="{DynamicResource Tertiary}" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Padding" Value="18,12" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">
@@ -119,6 +121,13 @@
         <Setter Property="WidthRequest" Value="80" />
         <Setter Property="HeightRequest" Value="80" />
         <Setter Property="Padding" Value="0" />
+        <Setter Property="Shadow">
+            <Shadow
+                Brush="{DynamicResource Shadow}"
+                Opacity="0.25"
+                Radius="8"
+                Offset="0,2" />
+        </Setter>
     </Style>
 
     <!--  RoundIcon  -->
