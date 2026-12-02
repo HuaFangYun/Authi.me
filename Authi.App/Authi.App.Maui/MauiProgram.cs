@@ -26,7 +26,6 @@ namespace Authi.App.Maui
                     fonts.AddFont("MajorMonoDisplay.ttf", "MajorMonoDisplay");
                     fonts.AddFont("ShadowsIntoLight.ttf", "ShadowsIntoLight");
                     fonts.AddFont("MaterialSymbols.ttf", "IconFont");
-                    fonts.AddFont("NotoSans.ttf", "DefaultFont");
                 })
                 .Build();
         }
