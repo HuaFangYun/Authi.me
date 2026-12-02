@@ -30,9 +30,8 @@
 		<ApplicationId>me.cherepets.authi.app.beta</ApplicationId>
 	</PropertyGroup>
 	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' and '$(Configuration)' == 'Release'">
-		<RunAOTCompilation>false</RunAOTCompilation>
-		<PublishTrimmed>false</PublishTrimmed>
-		<AndroidLinkMode>None</AndroidLinkMode>
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>partial</TrimMode>
 		<AndroidEnableProguard>true</AndroidEnableProguard>
 		<AndroidLinkTool>r8</AndroidLinkTool>
 		<AndroidCreateProguardMappingFile>true</AndroidCreateProguardMappingFile>
