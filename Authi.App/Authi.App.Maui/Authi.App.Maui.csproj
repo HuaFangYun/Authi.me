@@ -75,7 +75,6 @@
 		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.70" />
 		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.70" />
 		<PackageReference Include="Oscore.Maui.Biometric" Version="2.5.1" />
-		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.119.4" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\Authi.App.Logic\Authi.App.Logic.csproj" />

@@ -4,7 +4,6 @@ using Maui.Biometric;
 using MaterialColorUtilities.Maui;
 using Microsoft.Maui.Controls.Hosting;
 using Microsoft.Maui.Hosting;
-using SkiaSharp.Views.Maui.Controls.Hosting;
 using System;
 
 namespace Authi.App.Maui
@@ -18,7 +17,6 @@ namespace Authi.App.Maui
                 .UseMaterialColors()
                 .UseMauiApp<AuthiApp>()
                 .UseMauiCommunityToolkit()
-                .UseSkiaSharp()
                 .UseMauiCameraView()
                 .UseBiometricAuthentication()
                 .ConfigureFonts(fonts =>

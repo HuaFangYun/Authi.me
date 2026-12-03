@@ -2,8 +2,8 @@
 using Android.Graphics.Drawables;
 using Authi.App.Maui;
 using Microsoft.Maui;
-using Microsoft.Maui.Controls.Compatibility.Platform.Android;
 using Microsoft.Maui.Handlers;
+using Microsoft.Maui.Platform;
 using System;
 using Color = Microsoft.Maui.Graphics.Color;
 
@@ -27,7 +27,7 @@ namespace Authi
                 {
                     if (handler.PlatformView.Background is RippleDrawable ripple)
                     {
-                        var rippleColor = AuthiApp.Current.GetResource<Color>("Semitransparent1").ToAndroid();
+                        var rippleColor = AuthiApp.Current.GetResource<Color>("Semitransparent1").ToPlatform();
                         ripple.SetColor(ColorStateList.ValueOf(rippleColor));
                     }
                 });
@@ -45,14 +45,14 @@ namespace Authi
 
                     var radiusPx = 8f * density.Value;
 
-                    var focusedColor = AuthiApp.Current.GetResource<Color>("Primary").ToAndroid();
+                    var focusedColor = AuthiApp.Current.GetResource<Color>("Primary").ToPlatform();
                     var focusedShape = new GradientDrawable();
                     focusedShape.SetShape(ShapeType.Rectangle);
                     focusedShape.SetCornerRadius(radiusPx);
                     focusedShape.SetColor(Android.Graphics.Color.Transparent);
                     focusedShape.SetStroke((int)(2.5f * density), focusedColor);
 
-                    var unfocusedColor = AuthiApp.Current.GetResource<Color>("OnSurface").ToAndroid();
+                    var unfocusedColor = AuthiApp.Current.GetResource<Color>("OnSurface").ToPlatform();
                     var unfocusedShape = new GradientDrawable();
                     unfocusedShape.SetShape(ShapeType.Rectangle);
                     unfocusedShape.SetCornerRadius(radiusPx);
@@ -101,14 +101,14 @@ namespace Authi
                     trackDrawable.SetCornerRadius(trackHeightPx / 2f);
 
                     var trackColor = view.IsOn
-                        ? AuthiApp.Current.GetResource<Color>("Primary").ToAndroid()
-                        : AuthiApp.Current.GetResource<Color>("Semitransparent").ToAndroid();
+                        ? AuthiApp.Current.GetResource<Color>("Primary").ToPlatform()
+                        : AuthiApp.Current.GetResource<Color>("Semitransparent").ToPlatform();
 
                     trackDrawable.SetColor(trackColor);
 
                     if (!view.IsOn)
                     {
-                        var outlineColor = AuthiApp.Current.GetResource<Color>("Primary").ToAndroid();
+                        var outlineColor = AuthiApp.Current.GetResource<Color>("Primary").ToPlatform();
                         trackDrawable.SetStroke(outlinePx, outlineColor);
                     }
 
@@ -116,8 +116,8 @@ namespace Authi
                     innerThumbDrawable.SetShape(ShapeType.Oval);
 
                     var thumbColor = view.IsOn
-                        ? AuthiApp.Current.GetResource<Color>("OnPrimary").ToAndroid()
-                        : AuthiApp.Current.GetResource<Color>("Primary").ToAndroid();
+                        ? AuthiApp.Current.GetResource<Color>("OnPrimary").ToPlatform()
+                        : AuthiApp.Current.GetResource<Color>("Primary").ToPlatform();
 
                     innerThumbDrawable.SetColor(thumbColor);
 
@@ -153,8 +153,8 @@ namespace Authi
                                 [-Android.Resource.Attribute.StateChecked]
                             ],
                             [
-                                AuthiApp.Current.GetResource<Color>("Primary").ToAndroid(),
-                                AuthiApp.Current.GetResource<Color>("Outline").ToAndroid()
+                                AuthiApp.Current.GetResource<Color>("Primary").ToPlatform(),
+                                AuthiApp.Current.GetResource<Color>("Outline").ToPlatform()
                             ]
                         );
                     }
