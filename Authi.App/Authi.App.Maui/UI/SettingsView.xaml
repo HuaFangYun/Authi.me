@@ -64,7 +64,7 @@
 
                 <!--  Cloud sync  -->
                 <Label
-                    Margin="0,24,0,0"
+                    Margin="0,24,0,8"
                     Style="{StaticResource SubtitleLabelStyle}"
                     Text="{x:Static l10n:Settings.CloudSync}"
                     VerticalOptions="Center" />
