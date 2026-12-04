@@ -135,7 +135,7 @@
                 root.querySelector('.date').textContent = new Date(data.dateTimeOffset).toLocaleString();
                 root.querySelector('.type').textContent = data.exceptionType;
                 root.querySelector('.msg-text').textContent = data.message;
-                root.querySelector('.stack').textContent = data.stackTrace || 'No additional details available.';
+                root.querySelector('.stack').textContent = `${data.exceptionType}: ${data.message}\n\n${data.stackTrace || 'No additional details available.'}`;
 
                 root.querySelector('.row-container').onclick = () => this.classList.toggle('expanded');
             }

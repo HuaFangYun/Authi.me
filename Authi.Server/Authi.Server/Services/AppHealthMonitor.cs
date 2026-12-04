@@ -70,7 +70,15 @@ namespace Authi.Server.Services
             }
             else
             {
-                _events.Enqueue(new AppHealthEvent(time, exception.GetType().Name, exception.Message, exception.StackTrace));
+                var exceptionType = exception.GetType().Name;
+                var message = exception.Message;
+                var stackTrace = exception.StackTrace;
+                while (exception.InnerException != null)
+                {
+                    exception = exception.InnerException;
+                    message += $"\r\n  {nameof(exception.InnerException)} [{exception.GetType().Name}]: {exception.Message}";
+                }
+                _events.Enqueue(new AppHealthEvent(time, exceptionType, message, stackTrace));
             }
 
             while (_events.Count > MaxEvents)

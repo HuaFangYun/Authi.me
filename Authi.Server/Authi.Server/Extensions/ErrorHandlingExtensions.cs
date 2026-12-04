@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using System;
 using System.Data.Common;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Authi.Server.Extensions
@@ -43,6 +44,12 @@ namespace Authi.Server.Extensions
             public override void CommandFailed(DbCommand command, CommandErrorEventData eventData)
             {
                 handler(new InterceptedDbError(command.CommandText, eventData.Exception));
+            }
+
+            public override Task CommandFailedAsync(DbCommand command, CommandErrorEventData eventData, CancellationToken cancellationToken = default)
+            {
+                CommandFailed(command, eventData);
+                return Task.CompletedTask;
             }
         }
     }
