@@ -3,6 +3,7 @@ using Authi.App.Maui.Controls;
 using Authi.App.Maui.Extensions;
 using Microsoft.Maui;
 using Microsoft.Maui.Controls;
+using Microsoft.Maui.Graphics;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -15,6 +16,8 @@ public partial class CredentialEditorView : IAdaptiveView
     private ICredentialEditorViewModel? ViewModel => BindingContext as ICredentialEditorViewModel;
 
     private readonly IReadOnlyDictionary<object, Label> _labeledEntries;
+
+    private bool _isCompact = true;
 
     public CredentialEditorView()
     {
@@ -43,6 +46,8 @@ public partial class CredentialEditorView : IAdaptiveView
 
     public void SetCompactSize(bool isCompact)
     {
+        _isCompact = isCompact;
+        UpdateButtonsBackground(isCompact);
         Header.SetCompactSize(isCompact);
         foreach (var label in _labeledEntries.Values)
         {
@@ -51,6 +56,33 @@ public partial class CredentialEditorView : IAdaptiveView
                 : "Surface2Brush");
         }
     }
+
+    protected override void OnHandlerChanged()
+    {
+        base.OnHandlerChanged();
+
+        AuthiApp.Current.RequestedThemeChanged -= OnRequestedThemeChanged;
+        if (Handler != null)
+        {
+            AuthiApp.Current.RequestedThemeChanged += OnRequestedThemeChanged;
+            UpdateButtonsBackground(_isCompact);
+        }
+    }
+
+    private void UpdateButtonsBackground(bool isCompact)
+    {
+        var from = AuthiApp.Current.GetResource<Color>(isCompact ? "Surface" : "Surface2");
+        var to = from.WithAlpha(0);
+        ButtonsBackground.Background = new LinearGradientBrush(
+            [
+                new GradientStop(to, 0f),
+                new GradientStop(from, 0.5f),
+            ],
+            new Point(0, 0),
+            new Point(0, 1));
+    }
+
+    private void OnRequestedThemeChanged(object? sender, AppThemeChangedEventArgs e) => UpdateButtonsBackground(_isCompact);
 
     private void OnBindingContextChanged(object sender, EventArgs e)
     {

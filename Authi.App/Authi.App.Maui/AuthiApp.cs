@@ -12,6 +12,7 @@ using MaterialColorUtilities.Maui;
 using Microsoft.Maui;
 using Microsoft.Maui.ApplicationModel;
 using Microsoft.Maui.Controls;
+using System;
 using System.Threading.Tasks;
 using AndroidApplication = Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific.Application;
 using WindowSoftInputModeAdjust = Microsoft.Maui.Controls.PlatformConfiguration.AndroidSpecific.WindowSoftInputModeAdjust;
@@ -26,6 +27,7 @@ namespace Authi.App.Maui
 {
     public interface IAuthiApp
     {
+        event EventHandler<AppThemeChangedEventArgs> RequestedThemeChanged;
         bool IsDarkMode { get; }
         T GetResource<T>(string key);
         object GetResource(string key);
