@@ -11,7 +11,7 @@
 		<Nullable>enable</Nullable>
 		<ApplicationTitle>Authi.me</ApplicationTitle>
 		<ApplicationId>me.cherepets.authi.app</ApplicationId>
-		<ApplicationDisplayVersion>1.5.0</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
 		<ApplicationVersion>19</ApplicationVersion>
 		<PackageVersion>$(ApplicationDisplayVersion)</PackageVersion>
 		<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
