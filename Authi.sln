@@ -36,6 +36,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Authi.Server", "Authi.Serve
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Authi.Common", "Authi.Common", "{18AB49D6-0696-462F-896C-A78B6A4F0792}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{36251E6E-2B27-49DD-BC3E-886F9600D07A}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Build.props = Directory.Build.props
+	EndProjectSection
+EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Authi.Common", "Authi.Common\Authi.Common\Authi.Common.csproj", "{0D251AFF-1773-4C3A-B6DD-E396BCEEF770}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Authi.Common.Dto", "Authi.Common\Authi.Common.Dto\Authi.Common.Dto.csproj", "{1E51F140-685C-4852-881C-C1A5BF0DB4E5}"

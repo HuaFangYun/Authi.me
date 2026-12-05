@@ -16,8 +16,11 @@ namespace Authi.Server.Web
                     async () => Results.Content(
                         Html("dashboard")
                             .Replace(
-                                "{{DB_SIZE}}", 
-                                await GetDbSize()),
+                                "{{DB_SIZE}}",
+                                await GetDbSize())
+                            .Replace(
+                                "{{VERSION}}",
+                                typeof(DashboardPage).Assembly.GetName().Version?.ToString() ?? "unknown"),
                         ContentType)));
 
             app.MapPost("/auth", (HttpContext context) =>
