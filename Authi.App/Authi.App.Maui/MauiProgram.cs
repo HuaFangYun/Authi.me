@@ -14,7 +14,7 @@ namespace Authi.App.Maui
         {
             AppContext.SetSwitch("System.Reflection.NullabilityInfoContext.IsSupported", true);
             return MauiApp.CreateBuilder()
-                .UseMaterialColors()
+                .UseMaterialColors(options => options.RememberIsDark = false)
                 .UseMauiApp<AuthiApp>()
                 .UseMauiCommunityToolkit()
                 .UseMauiCameraView()

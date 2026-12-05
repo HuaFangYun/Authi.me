@@ -31,8 +31,6 @@ namespace Authi.App.Maui
         bool IsDarkMode { get; }
         T GetResource<T>(string key);
         object GetResource(string key);
-        T GetThemedResource<T>(string key);
-        object GetThemedResource(string key);
         void HandleDeeplink(string deeplink);
         void OpenMainPage();
         Task<bool> TryUnlockAsync();
@@ -42,7 +40,7 @@ namespace Authi.App.Maui
     {
         public static new IAuthiApp Current => (AuthiApp)Application.Current!;
 
-        public bool IsDarkMode => UserAppTheme == AppTheme.Dark;
+        public bool IsDarkMode => RequestedTheme == AppTheme.Dark;
 
         public Thickness SystemInsets { get; set; }
 
@@ -52,8 +50,6 @@ namespace Authi.App.Maui
 
         public AuthiApp()
         {
-            UserAppTheme = RequestedTheme == AppTheme.Dark ? AppTheme.Dark : AppTheme.Light;
-
             AotServiceProvider.Services.Init(new ServiceConfig());
 
             Resources
@@ -76,10 +72,6 @@ namespace Authi.App.Maui
         public T GetResource<T>(string key) => (T)GetResource(key);
 
         public object GetResource(string key) => Resources[key];
-
-        public T GetThemedResource<T>(string key) => (T)GetThemedResource(key);
-
-        public object GetThemedResource(string key) => GetResource(key + (IsDarkMode ? "Dark" : "Light"));
 
         public void OpenMainPage()
         {

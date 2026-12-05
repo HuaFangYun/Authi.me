@@ -10,16 +10,31 @@ namespace Authi.App.Maui.Controls
     {
         private static readonly TimeSpan RefreshInterval = TimeSpan.FromMilliseconds(33);
 
-        private readonly Color _primaryColor;
-        private readonly Color _secondaryColor;
+        public static readonly BindableProperty PrimaryColorProperty = BindableProperty.Create(
+            nameof(PrimaryColor), typeof(Color), typeof(ProgressBar), Colors.Transparent, propertyChanged: OnColorChanged);
+
+        public static readonly BindableProperty SecondaryColorProperty = BindableProperty.Create(
+            nameof(SecondaryColor), typeof(Color), typeof(ProgressBar), Colors.Transparent, propertyChanged: OnColorChanged);
+
+        public Color PrimaryColor
+        {
+            get => (Color)GetValue(PrimaryColorProperty);
+            set => SetValue(PrimaryColorProperty, value);
+        }
+
+        public Color SecondaryColor
+        {
+            get => (Color)GetValue(SecondaryColorProperty);
+            set => SetValue(SecondaryColorProperty, value);
+        }
 
         private IDispatcherTimer? _timer;
         private Window? _window;
 
         public ProgressBar()
         {
-            _primaryColor = AuthiApp.Current.GetResource<Color>("Tertiary");
-            _secondaryColor = AuthiApp.Current.GetResource<Color>("OnTertiary");
+            SetDynamicResource(PrimaryColorProperty, "Tertiary");
+            SetDynamicResource(SecondaryColorProperty, "OnTertiary");
 
             Drawable = this;
             Loaded += OnLoaded;
@@ -54,15 +69,23 @@ namespace Authi.App.Maui.Controls
             }
             var circleRight = secondaryLeft + diameter;
 
+            var primaryColor = PrimaryColor;
+            var secondaryBaseColor = SecondaryColor;
             var secondaryColor = new Color(
-                _primaryColor.Red * progress + _secondaryColor.Red * estimate,
-                _primaryColor.Green * progress + _secondaryColor.Green * estimate,
-                _primaryColor.Blue * progress + _secondaryColor.Blue * estimate,
-                _primaryColor.Alpha * progress + _secondaryColor.Alpha * estimate);
+                primaryColor.Red * progress + secondaryBaseColor.Red * estimate,
+                primaryColor.Green * progress + secondaryBaseColor.Green * estimate,
+                primaryColor.Blue * progress + secondaryBaseColor.Blue * estimate,
+                primaryColor.Alpha * progress + secondaryBaseColor.Alpha * estimate);
 
             FillRoundedRect(canvas, secondaryColor, secondaryLeft, secondaryRight, height, radius);
-            FillRoundedRect(canvas, _primaryColor, primaryLeft, primaryRight, height, radius);
-            FillRoundedRect(canvas, _primaryColor, secondaryLeft, circleRight, height, radius);
+            FillRoundedRect(canvas, primaryColor, primaryLeft, primaryRight, height, radius);
+            FillRoundedRect(canvas, primaryColor, secondaryLeft, circleRight, height, radius);
+        }
+
+        private static void OnColorChanged(BindableObject bindable, object oldValue, object newValue)
+        {
+            var control = (ProgressBar)bindable;
+            control.Invalidate();
         }
 
         private static void FillRoundedRect(ICanvas canvas, Color color, float left, float right, float height, float radius)

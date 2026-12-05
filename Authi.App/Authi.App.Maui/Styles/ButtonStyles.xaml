@@ -18,12 +18,14 @@
                     <VisualState x:Name="Disabled">
                         <VisualState.Setters>
                             <Setter Property="TextColor" Value="{AppThemeBinding Light={DynamicResource Gray300}, Dark={DynamicResource Gray600}}" />
-                            <Setter Property="BackgroundColor" Value="{DynamicResource Gray500}" />
+                            <Setter Property="Background">
+                                <SolidColorBrush Color="{StaticResource Gray500}" />
+                            </Setter>
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="PointerOver">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource OnPrimaryContainer}" />
+                            <Setter Property="Background" Value="{DynamicResource OnPrimaryContainerBrush}" />
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
@@ -44,12 +46,14 @@
                     <VisualState x:Name="Disabled">
                         <VisualState.Setters>
                             <Setter Property="TextColor" Value="{AppThemeBinding Light={DynamicResource Gray300}, Dark={DynamicResource Gray600}}" />
-                            <Setter Property="BackgroundColor" Value="{DynamicResource Gray500}" />
+                            <Setter Property="Background">
+                                <SolidColorBrush Color="{StaticResource Gray500}" />
+                            </Setter>
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="PointerOver">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource OnTertiaryContainer}" />
+                            <Setter Property="Background" Value="{DynamicResource OnTertiaryContainerBrush}" />
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
@@ -73,7 +77,9 @@
                     <VisualState x:Name="Disabled" />
                     <VisualState x:Name="PointerOver">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource Semitransparent}" />
+                            <Setter Property="Background">
+                                <SolidColorBrush Color="{StaticResource Semitransparent}" />
+                            </Setter>
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
@@ -102,7 +108,9 @@
                     </VisualState>
                     <VisualState x:Name="PointerOver">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource Semitransparent}" />
+                            <Setter Property="Background">
+                                <SolidColorBrush Color="{StaticResource Semitransparent}" />
+                            </Setter>
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
@@ -172,7 +180,9 @@
                     <VisualState x:Name="Disabled" />
                     <VisualState x:Name="PointerOver">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{DynamicResource Semitransparent}" />
+                            <Setter Property="Background">
+                                <SolidColorBrush Color="{StaticResource Semitransparent}" />
+                            </Setter>
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
