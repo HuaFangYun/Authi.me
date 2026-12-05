@@ -2,9 +2,11 @@
 using Android.Graphics.Drawables;
 using Authi.App.Maui;
 using Microsoft.Maui;
+using Microsoft.Maui.Controls;
 using Microsoft.Maui.Handlers;
 using Microsoft.Maui.Platform;
 using System;
+using System.Linq;
 using Color = Microsoft.Maui.Graphics.Color;
 
 namespace Authi
@@ -19,6 +21,30 @@ namespace Authi
                 AddEntry();
                 AddSwitch();
                 AddRadioButton();
+            }
+
+            public static void RefreshThemedViews()
+            {
+                if (AuthiApp.Current.Window is not Window window)
+                {
+                    return;
+                }
+
+                foreach (var view in window.GetVisualTreeDescendants().OfType<IView>())
+                {
+                    switch (view)
+                    {
+                        case IEntry:
+                            view.Handler?.UpdateValue(nameof(IView.Background));
+                            break;
+                        case ISwitch:
+                            view.Handler?.UpdateValue(nameof(ISwitch.IsOn));
+                            break;
+                        case IRadioButton:
+                            view.Handler?.UpdateValue(nameof(RadioButtonHandler));
+                            break;
+                    }
+                }
             }
 
             private static void AddButton()

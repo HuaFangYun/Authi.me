@@ -10,8 +10,5 @@
 
         public const int Long = 480;
         public const uint LongUnsigned = 480;
-
-        public const int Second = 1000;
-        public const uint SecondUnsigned = 1000;
     }
 }

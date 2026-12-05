@@ -61,32 +61,6 @@
         </Setter>
     </Style>
 
-    <!--  Text  -->
-    <Style x:Key="TextButtonStyle" TargetType="Button">
-        <Setter Property="TextColor" Value="{DynamicResource OnSurface}" />
-        <Setter Property="FontSize" Value="22" />
-        <Setter Property="BackgroundColor" Value="{DynamicResource Transparent}" />
-        <Setter Property="HeightRequest" Value="64" />
-        <Setter Property="WidthRequest" Value="80" />
-        <Setter Property="Padding" Value="0" />
-        <Setter Property="CornerRadius" Value="16" />
-        <Setter Property="VisualStateManager.VisualStateGroups">
-            <VisualStateGroupList>
-                <VisualStateGroup x:Name="CommonStates">
-                    <VisualState x:Name="Normal" />
-                    <VisualState x:Name="Disabled" />
-                    <VisualState x:Name="PointerOver">
-                        <VisualState.Setters>
-                            <Setter Property="Background">
-                                <SolidColorBrush Color="{StaticResource Semitransparent}" />
-                            </Setter>
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateGroupList>
-        </Setter>
-    </Style>
-
     <!--  Icon  -->
     <Style x:Key="IconButtonStyle" TargetType="Button">
         <Setter Property="TextColor" Value="{DynamicResource OnSurface}" />

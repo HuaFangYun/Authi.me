@@ -38,19 +38,30 @@ namespace Authi
             if (Platform.CurrentActivity?.Window is Android.Views.Window window)
             {
                 EdgeToEdge.Enable(this);
-
-                if (OperatingSystem.IsAndroidVersionAtLeast(30) &&
-                    !AuthiApp.Current.IsDarkMode)
-                {
-                    window.InsetsController?.SetSystemBarsAppearance(
-                        (int)WindowInsetsControllerAppearance.LightStatusBars,
-                        (int)WindowInsetsControllerAppearance.LightStatusBars);
-                }
+                UpdateSystemBarsAppearance();
             }
+
+            AuthiApp.Current.RequestedThemeChanged -= OnRequestedThemeChanged;
+            AuthiApp.Current.RequestedThemeChanged += OnRequestedThemeChanged;
 
             if (Intent is Intent intent)
             {
                 OnIntent(intent);
+            }
+        }
+
+        protected override void OnDestroy()
+        {
+            AuthiApp.Current.RequestedThemeChanged -= OnRequestedThemeChanged;
+            base.OnDestroy();
+        }
+
+        private void UpdateSystemBarsAppearance()
+        {
+            if (OperatingSystem.IsAndroidVersionAtLeast(30) && Window?.InsetsController is IWindowInsetsController controller)
+            {
+                var flags = (int)(WindowInsetsControllerAppearance.LightStatusBars | WindowInsetsControllerAppearance.LightNavigationBars);
+                controller.SetSystemBarsAppearance(AuthiApp.Current.IsDarkMode ? 0 : flags, flags);
             }
         }
 
@@ -68,17 +79,19 @@ namespace Authi
             }
         }
 
+        private void OnRequestedThemeChanged(object? sender, AppThemeChangedEventArgs e)
+        {
+            UpdateSystemBarsAppearance();
+            MauiHandlers.RefreshThemedViews();
+        }
+
         private sealed class AppBackPressedCallback(MainActivity activity) : OnBackPressedCallback(true)
         {
             private readonly MainActivity _activity = activity;
 
             public override void HandleOnBackPressed()
             {
-                var application = Microsoft.Maui.Controls.Application.Current;
-                var window = application?.Windows.Count > 0
-                    ? application.Windows[0]
-                    : null;
-                if (window?.Page is Shell shell && 
+                if (AuthiApp.Current.Window?.Page is Shell shell && 
                     shell.CurrentPage is Page page &&
                     page.SendBackButtonPressed() == true)
                 {

@@ -17,7 +17,15 @@ public partial class CredentialEditorView : IAdaptiveView
 
     private readonly IReadOnlyDictionary<object, Label> _labeledEntries;
 
-    private bool _isCompact = true;
+    private static readonly BindableProperty ButtonsBackgroundColorProperty = BindableProperty.Create(
+        nameof(ButtonsBackgroundColor), typeof(Color), typeof(CredentialEditorView), Colors.Transparent,
+        propertyChanged: (bindable, _, newValue) => ((CredentialEditorView)bindable).UpdateButtonsBackground((Color)newValue));
+
+    private Color ButtonsBackgroundColor
+    {
+        get => (Color)GetValue(ButtonsBackgroundColorProperty);
+        set => SetValue(ButtonsBackgroundColorProperty, value);
+    }
 
     public CredentialEditorView()
     {
@@ -46,8 +54,7 @@ public partial class CredentialEditorView : IAdaptiveView
 
     public void SetCompactSize(bool isCompact)
     {
-        _isCompact = isCompact;
-        UpdateButtonsBackground(isCompact);
+        SetDynamicResource(ButtonsBackgroundColorProperty, isCompact ? "Surface" : "Surface2");
         Header.SetCompactSize(isCompact);
         foreach (var label in _labeledEntries.Values)
         {
@@ -57,21 +64,8 @@ public partial class CredentialEditorView : IAdaptiveView
         }
     }
 
-    protected override void OnHandlerChanged()
+    private void UpdateButtonsBackground(Color from)
     {
-        base.OnHandlerChanged();
-
-        AuthiApp.Current.RequestedThemeChanged -= OnRequestedThemeChanged;
-        if (Handler != null)
-        {
-            AuthiApp.Current.RequestedThemeChanged += OnRequestedThemeChanged;
-            UpdateButtonsBackground(_isCompact);
-        }
-    }
-
-    private void UpdateButtonsBackground(bool isCompact)
-    {
-        var from = AuthiApp.Current.GetResource<Color>(isCompact ? "Surface" : "Surface2");
         var to = from.WithAlpha(0);
         ButtonsBackground.Background = new LinearGradientBrush(
             [
@@ -81,8 +75,6 @@ public partial class CredentialEditorView : IAdaptiveView
             new Point(0, 0),
             new Point(0, 1));
     }
-
-    private void OnRequestedThemeChanged(object? sender, AppThemeChangedEventArgs e) => UpdateButtonsBackground(_isCompact);
 
     private void OnBindingContextChanged(object sender, EventArgs e)
     {

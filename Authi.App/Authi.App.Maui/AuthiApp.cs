@@ -29,8 +29,8 @@ namespace Authi.App.Maui
     {
         event EventHandler<AppThemeChangedEventArgs> RequestedThemeChanged;
         bool IsDarkMode { get; }
+        Window? Window { get; }
         T GetResource<T>(string key);
-        object GetResource(string key);
         void HandleDeeplink(string deeplink);
         void OpenMainPage();
         Task<bool> TryUnlockAsync();
@@ -42,7 +42,7 @@ namespace Authi.App.Maui
 
         public bool IsDarkMode => RequestedTheme == AppTheme.Dark;
 
-        public Thickness SystemInsets { get; set; }
+        public Window? Window { get; private set; }
 
         private Shell? _shell;
         private bool _isUnlocked;
@@ -100,10 +100,10 @@ namespace Authi.App.Maui
         {
             var shell = new Shell { FlyoutBehavior = FlyoutBehavior.Disabled };
             shell.SetDynamicResource(VisualElement.BackgroundProperty, "SurfaceBrush");
-            var window = new Window(shell);
+            Window = new Window(shell);
             _shell = shell;
             OpenMainPage();
-            return window;
+            return Window;
         }
 
         protected override void OnSleep()

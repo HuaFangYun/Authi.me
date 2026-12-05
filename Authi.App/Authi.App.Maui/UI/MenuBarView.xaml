@@ -17,10 +17,40 @@
             HorizontalOptions="Start"
             Spacing="12"
             VerticalOptions="Center">
-            <Label
-                Style="{StaticResource StateIconLabelStyle}"
-                Text="{StaticResource StatusIcon}"
-                TextColor="{Binding SyncViewModel.Status, Converter={StaticResource SyncStatusToColor}, Mode=OneWay}" />
+            <Label Style="{StaticResource StateIconLabelStyle}" Text="{StaticResource StatusIcon}">
+                <Label.Triggers>
+                    <DataTrigger
+                        Binding="{Binding SyncViewModel.Status}"
+                        TargetType="Label"
+                        Value="{x:Static viewModels:SyncStatus.NotSynced}">
+                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ColorNeutralLight}, Dark={StaticResource ColorNeutralDark}}" />
+                    </DataTrigger>
+                    <DataTrigger
+                        Binding="{Binding SyncViewModel.Status}"
+                        TargetType="Label"
+                        Value="{x:Static viewModels:SyncStatus.Offline}">
+                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ColorOfflineLight}, Dark={StaticResource ColorOfflineDark}}" />
+                    </DataTrigger>
+                    <DataTrigger
+                        Binding="{Binding SyncViewModel.Status}"
+                        TargetType="Label"
+                        Value="{x:Static viewModels:SyncStatus.Syncing}">
+                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ColorCautionLight}, Dark={StaticResource ColorCautionDark}}" />
+                    </DataTrigger>
+                    <DataTrigger
+                        Binding="{Binding SyncViewModel.Status}"
+                        TargetType="Label"
+                        Value="{x:Static viewModels:SyncStatus.Synced}">
+                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ColorSuccessLight}, Dark={StaticResource ColorSuccessDark}}" />
+                    </DataTrigger>
+                    <DataTrigger
+                        Binding="{Binding SyncViewModel.Status}"
+                        TargetType="Label"
+                        Value="{x:Static viewModels:SyncStatus.Error}">
+                        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource ColorCriticalLight}, Dark={StaticResource ColorCriticalDark}}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
             <Label
                 Style="{StaticResource CaptionLabelStyle}"
                 Text="{Binding SyncViewModel.Status, Converter={StaticResource SyncStatusToTitle}}"
