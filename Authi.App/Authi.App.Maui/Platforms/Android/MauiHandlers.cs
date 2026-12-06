@@ -19,7 +19,6 @@ namespace Authi
             {
                 AddButton();
                 AddEntry();
-                AddSwitch();
                 AddRadioButton();
             }
 
@@ -36,9 +35,6 @@ namespace Authi
                     {
                         case IEntry:
                             view.Handler?.UpdateValue(nameof(IView.Background));
-                            break;
-                        case ISwitch:
-                            view.Handler?.UpdateValue(nameof(ISwitch.IsOn));
                             break;
                         case IRadioButton:
                             view.Handler?.UpdateValue(nameof(RadioButtonHandler));
@@ -99,71 +95,6 @@ namespace Authi
                     {
                         handler.PlatformView.TextCursorDrawable?.SetTint(focusedColor);
                     }
-                });
-            }
-
-            private static void AddSwitch()
-            {
-                SwitchHandler.Mapper.AppendToMapping(nameof(ISwitch.IsOn), (handler, view) =>
-                {
-                    var density = handler.PlatformView.Context?.Resources?.DisplayMetrics?.Density;
-                    if (!density.HasValue)
-                    {
-                        return;
-                    }
-
-                    var trackHeightDp = 28;
-                    var trackWidthDp = 48;
-                    var thumbSizeDp = view.IsOn ? 20 : 16;
-                    var outlineDp = 2;
-
-                    var trackHeightPx = (int)(trackHeightDp * density);
-                    var trackWidthPx = (int)(trackWidthDp * density);
-                    var thumbSizePx = (int)(thumbSizeDp * density);
-                    var outlinePx = (int)(outlineDp * density);
-
-                    var trackDrawable = new GradientDrawable();
-                    trackDrawable.SetShape(ShapeType.Rectangle);
-                    trackDrawable.SetCornerRadius(trackHeightPx / 2f);
-
-                    var trackColor = view.IsOn
-                        ? AuthiApp.Current.GetResource<Color>("Primary").ToPlatform()
-                        : AuthiApp.Current.GetResource<Color>("Semitransparent").ToPlatform();
-
-                    trackDrawable.SetColor(trackColor);
-
-                    if (!view.IsOn)
-                    {
-                        var outlineColor = AuthiApp.Current.GetResource<Color>("Primary").ToPlatform();
-                        trackDrawable.SetStroke(outlinePx, outlineColor);
-                    }
-
-                    var innerThumbDrawable = new GradientDrawable();
-                    innerThumbDrawable.SetShape(ShapeType.Oval);
-
-                    var thumbColor = view.IsOn
-                        ? AuthiApp.Current.GetResource<Color>("OnPrimary").ToPlatform()
-                        : AuthiApp.Current.GetResource<Color>("Primary").ToPlatform();
-
-                    innerThumbDrawable.SetColor(thumbColor);
-
-                    var thumbLayerDrawable = new LayerDrawable([innerThumbDrawable]);
-
-                    thumbLayerDrawable.SetLayerSize(0, thumbSizePx, thumbSizePx);
-
-                    var insetHorizontal = (trackHeightPx - thumbSizePx) / 2;
-                    var insetVertical = (trackHeightPx - thumbSizePx) / 2;
-
-                    if (insetHorizontal < 0) insetHorizontal = 0;
-                    if (insetVertical < 0) insetVertical = 0;
-
-                    thumbLayerDrawable.SetLayerInset(0, insetHorizontal, insetVertical, insetHorizontal, insetVertical);
-
-                    handler.PlatformView.TrackDrawable = trackDrawable;
-                    handler.PlatformView.ThumbDrawable = thumbLayerDrawable;
-
-                    handler.PlatformView.SetMinimumWidth(trackWidthPx);
-                    handler.PlatformView.SetMinimumHeight(trackHeightPx);
                 });
             }
 

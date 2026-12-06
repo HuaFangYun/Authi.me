@@ -16,6 +16,9 @@ namespace Authi.App.Maui
             return MauiApp.CreateBuilder()
                 .UseMaterialColors(options => options.RememberIsDark = false)
                 .UseMauiApp<AuthiApp>()
+#if ANDROID
+                .ConfigureMauiHandlers(handlers => handlers.AddHandler<Microsoft.Maui.Controls.Entry, Microsoft.Maui.Handlers.EntryHandler>())
+#endif
                 .UseMauiCommunityToolkit()
                 .UseMauiCameraView()
                 .UseBiometricAuthentication()

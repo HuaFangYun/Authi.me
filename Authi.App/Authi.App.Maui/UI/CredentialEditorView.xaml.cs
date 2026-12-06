@@ -30,7 +30,7 @@ public partial class CredentialEditorView : IAdaptiveView
     public CredentialEditorView()
     {
         InitializeComponent();
-        ButtonsGrid.UseSystemInsetsAsPadding(new(SafeAreaRegions.None, SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.Container));
+        ButtonsContent.UseSystemInsetsAsPadding(new(SafeAreaRegions.None, SafeAreaRegions.None, SafeAreaRegions.Container, SafeAreaRegions.Container));
         EditorContent.SizeChanged += OnEditorContentSizeChanged;
 
         var bottom = QrScanButton.HeightRequest + QrScanButton.Margin.VerticalThickness;
@@ -67,7 +67,7 @@ public partial class CredentialEditorView : IAdaptiveView
     private void UpdateButtonsBackground(Color from)
     {
         var to = from.WithAlpha(0);
-        ButtonsBackground.Background = new LinearGradientBrush(
+        ButtonsGrid.Background = new LinearGradientBrush(
             [
                 new GradientStop(to, 0f),
                 new GradientStop(from, 0.5f),

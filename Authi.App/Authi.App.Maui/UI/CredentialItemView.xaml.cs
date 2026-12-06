@@ -28,7 +28,10 @@ public partial class CredentialItemView
 
     private void AnimateClick()
     {
-        this.AbortAnimation(nameof(AnimateClick));
+        if (this.AnimationIsRunning(nameof(AnimateClick)))
+        {
+            return;
+        }
         const double begin = 0;
         const double down = 0.25;
         const double up = 0.5;
