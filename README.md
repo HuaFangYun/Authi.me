@@ -1,12 +1,30 @@
-# authi.me: 2fa totp with sync
+# [Authi.me](https://authi.me/): 2FA TOTP with sync
 
 [![App Tests](https://github.com/cherepets/authi.me/actions/workflows/test-app.yml/badge.svg)](https://github.com/cherepets/authi.me/actions/workflows/test-app.yml)
 [![Server Tests](https://github.com/cherepets/authi.me/actions/workflows/test-server.yml/badge.svg)](https://github.com/cherepets/authi.me/actions/workflows/test-server.yml)
 [![Common Tests](https://github.com/cherepets/authi.me/actions/workflows/test-common.yml/badge.svg)](https://github.com/cherepets/authi.me/actions/workflows/test-common.yml)
 
-**authi.me** is a modern selfhostable open source two-factor authentication (2FA) application that generates secure TOTP (Time-based One-Time Password) codes and syncs them across your devices through the cloud – no accounts required.
+**Authi.me** is a modern selfhostable open source two-factor authentication (2FA) application that generates secure TOTP (Time-based One-Time Password) codes and syncs them across your devices through the cloud – no accounts required.
 
 <img width="1399" height="892" alt="image" src="https://cherepets.me/images/authi_screenshot.webp" />
+
+## Download
+
+**Windows**
+
+<a href="https://apps.microsoft.com/store/detail/9MVC7RHMZ304"><img src="https://authi.me/images/store_microsoft.webp" alt="Get it from Microsoft" height="50"></a>
+
+
+**Android**
+
+<a href="https://play.google.com/store/apps/details?id=me.cherepets.authi.app"><img src="https://authi.me/images/store_google.webp" alt="Get it on Google Play" height="50"></a>
+
+
+**Browser extensions**
+
+<a href="https://chromewebstore.google.com/detail/authi/fpmibfcpnpabikomhcclmbbibafcfdkm"><img src="https://authi.me/images/browser_chrome.webp" alt="Chrome" height="50"></a>&nbsp;
+<a href="https://microsoftedge.microsoft.com/addons/detail/authi/ajdmnadjnphghjcnefiddndfhlkeflna"><img src="https://authi.me/images/browser_edge.webp" alt="Edge" height="50"></a>&nbsp;
+<a href="https://addons.mozilla.org/en-US/firefox/addon/authi/"><img src="https://authi.me/images/browser_firefox.webp" alt="Firefox" height="50"></a>
 
 ## Guides
 
