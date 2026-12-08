@@ -1,4 +1,4 @@
-# [Authi.me](https://authi.me/): 2FA TOTP with sync
+# [Authi.me](https://authi.me/): 2FA TOTP with Sync
 
 [![App Tests](https://github.com/cherepets/authi.me/actions/workflows/test-app.yml/badge.svg)](https://github.com/cherepets/authi.me/actions/workflows/test-app.yml)
 [![Server Tests](https://github.com/cherepets/authi.me/actions/workflows/test-server.yml/badge.svg)](https://github.com/cherepets/authi.me/actions/workflows/test-server.yml)
