@@ -2,7 +2,7 @@
     height: 78px;
 }
 
-    .store-link:hover {
+    a:hover > .store-link {
         filter: saturate(1.5);
     }
 
@@ -29,5 +29,4 @@
     .extension-item:hover {
         background: var(--primary-foreground);
         border-radius: 32px;
-        filter: saturate(1.5);
     }
