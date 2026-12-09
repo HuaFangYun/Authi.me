@@ -10,7 +10,7 @@ namespace Authi.App.Maui.UI
 {
     public partial class MainPage : IAdaptiveView, IDialogManagerView
     {
-        private const double SizeTrigger = 720;
+        private const double SizeTrigger = 840;
 
         public MainPageViewModel ViewModel { get; }
 
@@ -54,7 +54,7 @@ namespace Authi.App.Maui.UI
             else
             {
                 Grid.SetColumn(ContentFrame, 1);
-                MainGridFirstColumn.Width = new GridLength(320, GridUnitType.Absolute);
+                MainGridFirstColumn.Width = new GridLength(360, GridUnitType.Absolute);
                 MainGridSecondColumn.Width = new GridLength(1, GridUnitType.Star);
                 ContentFrame.SetDynamicResource(BackgroundProperty, "Surface2Brush");
             }
